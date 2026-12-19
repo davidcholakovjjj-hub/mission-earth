@@ -1,94 +1,76 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071426">
-  <title>МИСИЯ ЗЕМЯ — Географска Escape Room</title>
-  <style>
-    :root{--bg:#061222;--panel:#0d2038;--line:#244766;--cyan:#4ce1e6;--gold:#ffd36a;--text:#eff8ff;--muted:#a9c1d5;--green:#55e6a5;--red:#ff7585}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#174b70 0,#091a30 42%,#040b16 100%);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
-    button{font:inherit;cursor:pointer}.wrap{max-width:1100px;margin:auto;padding:22px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-weight:900;letter-spacing:2px;color:var(--cyan);font-size:clamp(18px,3vw,26px)}.tag{color:var(--muted);font-size:12px;letter-spacing:1.5px}.top{display:flex;gap:10px}.pill{border:1px solid var(--line);background:#0b1c31;border-radius:999px;padding:8px 13px;color:var(--muted);font-size:13px}
-    .hero{border:1px solid #2b6684;background:linear-gradient(130deg,#102d4cdd,#0a1a2cdd);border-radius:24px;padding:clamp(22px,5vw,46px);position:relative;overflow:hidden;box-shadow:0 20px 70px #0006}.kicker{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(34px,7vw,64px);line-height:1;margin:15px 0}.hero p{max-width:650px;color:#c2d7e8;line-height:1.7}.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;background:linear-gradient(110deg,var(--cyan),#76baff);color:#061526;box-shadow:0 7px 25px #38d7e533}.btn.secondary{background:#173653;color:var(--text);border:1px solid #315c7c;box-shadow:none}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.stat{background:#07182a99;border:1px solid #23435d;padding:10px 14px;border-radius:12px;color:var(--muted);font-size:13px}.stat b{color:var(--text)}
-    .grid{display:grid;grid-template-columns:260px 1fr;gap:18px;margin-top:18px}.side,.main{background:#0a1b30;border:1px solid var(--line);border-radius:20px;padding:18px}.side h3{margin:3px 0 15px;font-size:13px;letter-spacing:1.5px;color:var(--muted)}.mission{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid transparent;border-radius:13px;margin:7px 0;color:var(--muted);font-size:14px}.mission.active{background:#12304b;border-color:#31708d;color:white}.mission.done{color:var(--green)}.num{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#17324c;font-weight:900}.mission.done .num{background:#164a3a}.progress{height:7px;background:#1a3047;border-radius:10px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),#5ca9ff);transition:.4s}
-    .main{min-height:510px}.level-head{display:flex;justify-content:space-between;align-items:center}.level-head h2{margin:8px 0;font-size:clamp(23px,4vw,32px)}.level-tag{color:var(--gold);font-size:12px;letter-spacing:1.5px;font-weight:900}.intro{color:var(--muted);line-height:1.65}.fact{background:#102c45;border-left:3px solid var(--cyan);padding:13px 15px;border-radius:0 12px 12px 0;color:#d4e9f8;line-height:1.6;margin:16px 0}.question{border:1px solid #254b68;background:#0d2741;border-radius:16px;padding:18px;margin:16px 0}.question h3{margin:0 0 14px;font-size:17px}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.answer{border:1px solid #315875;background:#102b46;color:var(--text);padding:12px;border-radius:11px;text-align:left}.answer:hover{border-color:var(--cyan);background:#163b5a}.answer.selected{border-color:var(--cyan);background:#16465b}.feedback{min-height:24px;color:var(--muted);font-size:14px;margin:10px 0}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}.sort-list{display:grid;gap:8px}.sort-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#102b46;border:1px solid #315875;padding:12px;border-radius:11px}.sort-item span{font-weight:700}.sort-item button{border:1px solid #416785;background:#173b59;color:white;border-radius:8px;padding:6px 11px}.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}.hidden{display:none!important}.lock{font-size:34px}.final{padding:30px;text-align:center}.trophy{font-size:70px}.code{font-size:clamp(28px,6vw,48px);letter-spacing:9px;color:var(--gold);font-weight:900;margin:15px}.water-cycle{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.cycle{background:#102b46;border:1px solid #315875;border-radius:12px;padding:13px;display:flex;gap:10px;align-items:center}.cycle select{margin-left:auto;max-width:130px;background:#071a2d;color:white;border:1px solid #315875;border-radius:8px;padding:7px}footer{text-align:center;color:#68849b;font-size:12px;padding:22px}@media(max-width:760px){.grid{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.water-cycle{grid-template-columns:1fr}.wrap{padding:13px}.top .pill:first-child{display:none}}
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>МИСИЯ ЗЕМЯ — Наземен екшън (8. клас)</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div><div class="brand">◉ МИСИЯ ЗЕМЯ</div><div class="tag">ГЕОГРАФСКА ESCAPE ROOM · 8. КЛАС</div></div>
-    <div class="top"><div class="pill">🌍 Планета Земя</div><div class="pill" id="scorePill">⭐ 0 точки</div></div>
-  </header>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="logo">МИСИЯ ЗЕМЯ · СЕКТОР ЗЕМЯ</div>
+        <div class="sub">8. клас География и икономика · История · 30+ урока</div>
+      </div>
+      <div class="hud-pills">
+        <span class="pill" id="gpuBadge">ЕНДЖИН: INIT</span>
+        <span class="pill" id="camBadge">КАМЕРА: CHASE</span>
+        <span class="pill" id="phaseBadge">ФАЗА: МИСИЯ (10:00)</span>
+        <span class="pill" id="scoreBadge">0 точки</span>
+        <button class="pill btn-sm" id="camBtn">Камера [C]</button>
+        <button class="pill btn-sm" id="hcBtn">ХАРДКОР: ИЗКЛ.</button>
+      </div>
+    </header>
 
-  <section class="hero" id="welcome">
-    <div class="kicker">СИГНАЛ ОТ КОСМИЧЕСКАТА СТАНЦИЯ</div>
-    <h1>Спаси знанията<br>за планетата.</h1>
-    <p>Три сектора на Земята са заключени. Реши географските предизвикателства за атмосферата, времето и климата и хидросферата. Събери трите цифри и отключи финалния код!</p>
-    <button class="btn" onclick="startGame()">СТАРТИРАЙ МИСИЯТА ↗</button>
-    <div class="stats"><div class="stat">🛰️ <b>3 нива</b> за преминаване</div><div class="stat">🧠 <b>Знания</b> + логика</div><div class="stat">🔓 <b>Финален код</b></div></div>
-  </section>
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="panel-title">ГЛАВИ И МИСИИ</div>
+        <div id="chapterList"></div>
+        <div class="vault-box">
+          <strong>Финален сейф</strong>
+          <div id="vaultSlots">_ _ _ _ _ _</div>
+          <input id="vaultInput" maxlength="6" placeholder="472916" />
+          <button id="vaultBtn" class="btn">Отключи 472916</button>
+          <div id="vaultMsg" class="msg"></div>
+        </div>
+      </aside>
 
-  <div class="grid hidden" id="game">
-    <aside class="side">
-      <h3>КАРТА НА МИСИЯТА</h3>
-      <div class="mission active" id="m0"><div class="num">01</div><div><b>Атмосфера</b><br><small>Въздушната обвивка</small></div></div>
-      <div class="mission" id="m1"><div class="num">02</div><div><b>Време и климат</b><br><small>Динамиката на атмосферата</small></div></div>
-      <div class="mission" id="m2"><div class="num">03</div><div><b>Хидросфера</b><br><small>Водата на планетата</small></div></div>
-      <div class="progress"><span id="progressBar"></span></div>
-      <small style="color:var(--muted)" id="progressText">0 от 3 сектора отключени</small>
-      <div class="fact"><b>ЦЕЛ:</b><br>Събери цифрите от трите сектора, за да получиш финалния код.</div>
-    </aside>
-    <main class="main" id="stage"></main>
+      <section class="viewport-col">
+        <div class="stage">
+          <canvas id="worldCanvas"></canvas>
+          <div id="cockpitOverlay" class="cockpit">
+            <div class="reticle"></div>
+          </div>
+          <div id="damageFlash" class="flash"></div>
+          <div class="telemetry" id="telemetry">КООРДИНАТИ: 42.70°N 23.32°E · СКОРОСТ: 0 км/ч</div>
+        </div>
+
+        <article class="mission-panel" id="missionPanel">
+          <div class="row-between">
+            <div>
+              <div class="kicker" id="missionKicker">ЗАРЕЖДАНЕ...</div>
+              <h1 id="missionTitle">...</h1>
+            </div>
+            <div class="row">
+              <button class="btn secondary" id="switchPhaseBtn">Превключи към подмисия</button>
+              <button class="btn secondary" id="boomTestBtn">Тест удар</button>
+            </div>
+          </div>
+          <p id="storyText" class="story"></p>
+          <div id="lessonBox" class="lesson-box"></div>
+          <div id="quizBox" class="quiz-box"></div>
+          <div class="row-between">
+            <button class="btn" id="verifyBtn">Потвърди разузнаването</button>
+            <button class="btn secondary" id="nextBtn">Следващ урок</button>
+          </div>
+          <div id="feedback" class="msg"></div>
+        </article>
+      </section>
+    </main>
   </div>
-  <footer>МИСИЯ ЗЕМЯ · Интерактивен проект по география и икономика</footer>
-</div>
-<script>
-const $=id=>document.getElementById(id);
-let level=0,score=0,unlocked=[false,false,false],digits=['','',''],answers={};
-function startGame(){ $('welcome').classList.add('hidden'); $('game').classList.remove('hidden'); render(); }
-function addScore(n){score+=n;$('scorePill').textContent='⭐ '+score+' точки'}
-function updateNav(){unlocked.forEach((v,i)=>{const e=$('m'+i);e.classList.toggle('done',v);e.classList.toggle('active',i===level)});$('progressBar').style.width=(unlocked.filter(Boolean).length/3*100)+'%';$('progressText').textContent=unlocked.filter(Boolean).length+' от 3 сектора отключени'}
-function header(kicker,title,desc){return `<div class="level-head"><div><div class="level-tag">${kicker}</div><h2>${title}</h2></div><div class="lock">${unlocked[level]?'🔓':'🔒'}</div></div><p class="intro">${desc}</p>`}
-function opts(arr,correct,id){return arr.map((a,i)=>`<button class="answer" onclick="choose('${id}',${i},${correct},this)">${a}</button>`).join('')}
-function choose(id,i,c,el){answers[id]=i;[...el.parentElement.children].forEach(b=>b.classList.remove('selected'));el.classList.add('selected')}
-function render(){updateNav();if(level===0)atmosphere();if(level===1)climate();if(level===2)hydro()}
 
-function atmosphere(){
-  $('stage').innerHTML=header('НИВО 01 · ВЪЗДУШНА ОБВИВКА','Атмосферата','Ти си в първия сектор.')+`
-  <div class="fact">🌎 <b>Научи:</b> Атмосферата е газовата обвивка на Земята. Тя осигурява въздух, предпазва планетата и участва във формирането на времето и климата.</div>
-  <div class="question"><h3>1. Кой газ е най-много в сухия въздух?</h3><div class="answers">${opts(['Кислород','Азот','Въглероден диоксид','Водород'],1,'q1')}</div><div class="feedback" id="f1"></div></div>
-  <div class="question"><h3>2. В кой атмосферен слой се образуват облаците и валежите?</h3><div class="answers">${opts(['Стратосфера','Мезосфера','Тропосфера','Термосфера'],2,'q2')}</div><div class="feedback" id="f2"></div></div>
-  <div class="question"><h3>3. Подреди слоевете от Земята нагоре</h3><div class="sort-list" id="sortList">${['Мезосфера','Тропосфера','Екзосфера','Стратосфера','Термосфера'].map(x=>`<div class="sort-item" data-v="${x}"><span>${x}</span><div><button onclick="moveItem(this,-1)">↑</button> <button onclick="moveItem(this,1)">↓</button></div></div>`).join('')}</div><div class="feedback" id="sortFeedback"></div></div>
-  <div class="actions"><span class="intro">Секторът се отключва след верните отговори.</span><button class="btn" onclick="checkAtmos()">ПРОВЕРИ СЕКТОРА</button></div>`;
-}
-function moveItem(btn,dir){const item=btn.closest('.sort-item'),list=item.parentElement,items=[...list.children],i=items.indexOf(item),j=i+dir;if(j<0||j>=items.length)return;if(dir<0)list.insertBefore(item,items[j]);else list.insertBefore(items[j],item)}
-function checkAtmos(){const ok1=answers.q1===1,ok2=answers.q2===2,order=[...document.querySelectorAll('#sortList .sort-item')].map(x=>x.dataset.v).join('|'),ok3=order==='Тропосфера|Стратосфера|Мезосфера|Термосфера|Екзосфера';$('f1').textContent=ok1?'✓ Точно така! Азотът е около 78% от въздуха.':'Подсказка: азотът е най-разпространеният газ.';$('f1').className='feedback '+(ok1?'good':'bad');$('f2').textContent=ok2?'✓ Времето се формира в тропосферата.':'Подсказка: това е най-ниският слой.';$('f2').className='feedback '+(ok2?'good':'bad');$('sortFeedback').textContent=ok3?'✓ Отлично подреждане!':'Започни с тропосферата.';$('sortFeedback').className='feedback '+(ok3?'good':'bad');if(ok1&&ok2&&ok3)completeLevel(0,'4')}
-
-function climate(){
-  $('stage').innerHTML=header('НИВО 02 · ДИНАМИКАТА НА АТМОСФЕРАТА','Време и климат','Възстанови знанията за елементите на времето.')+`
-  <div class="fact">🌦️ <b>Научи:</b> Времето е състоянието на атмосферата в дадено място и момент. Климатът е многогодишният режим на времето.</div>
-  <div class="question"><h3>1. Кое описва климата, а не моментното време?</h3><div class="answers">${opts(['Днес вали дъжд','В момента е 12°C','Средните условия за много години','Силен вятър тази сутрин'],2,'q3')}</div><div class="feedback" id="f3"></div></div>
-  <div class="question"><h3>2. Кой фактор влияе върху климата?</h3><div class="answers">${opts(['Географска ширина','Цветът на сградите','Броят на автомобилите','Денят от седмицата'],0,'q4')}</div><div class="feedback" id="f4"></div></div>
-  <div class="actions"><span class="intro">Провери знанията си за времето и климата.</span><button class="btn" onclick="checkClimate()">ПРОВЕРИ СЕКТОРА</button></div>`;
-}
-function checkClimate(){const a=answers.q3===2,b=answers.q4===0;$('f3').textContent=a?'✓ Климатът се определя чрез наблюдения за дълъг период.':'Помисли за многогодишните наблюдения.';$('f3').className='feedback '+(a?'good':'bad');$('f4').textContent=b?'✓ Географската ширина влияе върху климата.':'Помисли за положението на мястото на Земята.';$('f4').className='feedback '+(b?'good':'bad');if(a&&b)completeLevel(1,'7')}
-
-function hydro(){
-  $('stage').innerHTML=header('НИВО 03 · ВОДАТА НА ПЛАНЕТАТА','Хидросферата','Разпознай водните обекти и възстанови кръговрата на водата.')+`
-  <div class="fact">💧 <b>Научи:</b> Хидросферата включва океаните и моретата, реките и езерата, ледниците, подземните води и водата в атмосферата.</div>
-  <div class="question"><h3>1. Кое е част от хидросферата?</h3><div class="answers">${opts(['Само океаните','Океани, реки, езера, ледници и подземни води','Само облаците','Само реките'],1,'q5')}</div><div class="feedback" id="f5"></div></div>
-  <div class="question"><h3>2. Как се нарича превръщането на течна вода във водна пара?</h3><div class="answers">${opts(['Кондензация','Валеж','Изпарение','Просмукване'],2,'q6')}</div><div class="feedback" id="f6"></div></div>
-  <div class="question"><h3>3. Свържи етапите на кръговрата на водата</h3><div class="water-cycle">${['Слънцето нагрява водата','Водата преминава във въздуха','Водната пара образува облаци','Водата пада като валеж'].map((x,i)=>`<div class="cycle"><span>${['☀️','💨','☁️','🌧️'][i]} <b>${i+1}.</b> ${x}</span><select id="cy${i}"><option value="">Избери</option><option value="4">Нагряване</option><option value="1">Изпарение</option><option value="2">Кондензация</option><option value="3">Валеж</option></select></div>`).join('')}</div><div class="feedback" id="cycleFeedback"></div></div>
-  <div class="question"><h3>4. Защо трябва да опазваме водните ресурси?</h3><div class="answers">${opts(['Защото водата е важна за живота','Защото водата никога не се замърсява','Защото всички води са солени','Няма причина'],0,'q7')}</div><div class="feedback" id="f7"></div></div>
-  <div class="actions"><span class="intro">Отключи последния сектор.</span><button class="btn" onclick="checkHydro()">ПРОВЕРИ СЕКТОРА</button></div>`;
-}
-function checkHydro(){const a=answers.q5===1,b=answers.q6===2,c=answers.q7===0,d=[0,1,2,3].map(i=>$('cy'+i).value).join('|')==='4|1|2|3';[['f5',a,'Хидросферата включва всички форми на вода.'],['f6',b,'Изпарението превръща течната вода във водна пара.'],['f7',c,'Водата е необходима за всички живи организми.']].forEach(([id,ok,msg])=>{$(id).textContent=ok?'✓ '+msg:'Не съвсем — опитай отново.';$(id).className='feedback '+(ok?'good':'bad')});$('cycleFeedback').textContent=d?'✓ Правилно: нагряване → изпарение → кондензация → валеж.':'Провери реда: нагряване, изпарение, кондензация, валеж.';$('cycleFeedback').className='feedback '+(d?'good':'bad');if(a&&b&&c&&d)completeLevel(2,'2')}
-
-function completeLevel(i,digit){if(unlocked[i])return;unlocked[i]=true;digits[i]=digit;addScore(100);updateNav();$('stage').innerHTML=`<div class="final"><div class="trophy">🛰️</div><div class="level-tag">СЕКТОР ${i+1} ОТКЛЮЧЕН</div><h2>Страхотна работа, изследователю!</h2><p class="intro">Запомни цифрата от този сектор:</p><div class="code">${digit}</div><p class="intro">Получаваш +100 точки.</p><button class="btn" onclick="nextLevel()">${i===2?'КЪМ ФИНАЛНИЯ КОД':'СЛЕДВАЩ СЕКТОР →'}</button></div>`}
-function nextLevel(){if(level<2){level++;render()}else showFinal()}
-function showFinal(){ $('stage').innerHTML=`<div class="final"><div class="trophy">🌍</div><div class="level-tag">ПОСЛЕДНА СТЪПКА</div><h2>Отключи ядрото на Земята</h2><p class="intro">Въведи трите цифри в реда, в който отключи секторите.</p><div class="code">${digits.map(()=> '•').join(' ')}</div><input id="finalCode" maxlength="3" inputmode="numeric" placeholder="___" style="font-size:28px;letter-spacing:9px;text-align:center;width:180px;padding:12px;background:#07182a;border:1px solid #3b6d8d;color:white;border-radius:12px"><div class="feedback" id="finalFeedback"></div><br><button class="btn" onclick="unlockFinal()">ОТКЛЮЧИ 🌟</button></div>` }
-function unlockFinal(){if($('finalCode').value===digits.join('')){$('stage').innerHTML=`<div class="final"><div class="trophy">🏆</div><div class="level-tag">МИСИЯТА Е УСПЕШНА</div><h2>Ти си изследовател на планетата Земя!</h2><p class="intro">Отключи всички сектори и доказа знанията си за атмосферата, времето и хидросферата.</p><div class="code">${score} ТОЧКИ</div><p class="intro">Пази въздуха и водата — те са основа на живота на Земята. 🌱</p><button class="btn secondary" onclick="location.reload()">ИГРАЙ ОТНОВО ↻</button></div>`}else{$('finalFeedback').textContent='Кодът не е правилен. Провери цифрите от трите сектора.';$('finalFeedback').className='feedback bad'}}
-</script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
+
