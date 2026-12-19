@@ -27,7 +27,7 @@ const state = {
 const $ = (id) => document.getElementById(id);
 
 async function init() {
-  const res = await fetch('./data/lessons.json');
+const res = await fetch('./lessons.json');
   const payload = await res.json();
   state.lessons = payload.lessons;
 
