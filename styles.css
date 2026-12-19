@@ -1,0 +1,69 @@
+:root {
+  --bg: #050914;
+  --panel: #0c1528;
+  --line: #284273;
+  --cyan: #00f0ff;
+  --pink: #ff2a85;
+  --gold: #ffd36a;
+  --ok: #39f2a6;
+  --bad: #ff5c77;
+  --text: #eef6ff;
+  --muted: #9eb3d4;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 50% -15%, #192652 0, #070d1c 55%, #04060d 100%);
+  color: var(--text);
+  font-family: Inter, system-ui, Segoe UI, Arial, sans-serif;
+}
+
+.shell { max-width: 1280px; margin: 0 auto; padding: 16px; }
+.topbar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.logo { font-weight: 900; letter-spacing: 1.8px; color: var(--cyan); font-size: 20px; }
+.sub { color: var(--muted); font-size: 12px; }
+.hud-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pill { border: 1px solid var(--line); background: #0c1528d9; color: var(--text); padding: 6px 11px; border-radius: 999px; font-size: 12px; }
+.btn-sm { cursor: pointer; }
+
+.layout { display: grid; grid-template-columns: 280px 1fr; gap: 14px; }
+.sidebar, .mission-panel { background: #0b1324e8; border: 1px solid var(--line); border-radius: 18px; padding: 14px; }
+.panel-title { font-size: 12px; letter-spacing: 1.4px; color: var(--muted); font-weight: 800; margin-bottom: 8px; }
+
+.chapter-item { padding: 9px 10px; border-radius: 10px; margin: 4px 0; cursor: pointer; border: 1px solid transparent; color: var(--muted); font-size: 13px; }
+.chapter-item.active { background: #142445; border-color: var(--cyan); color: #fff; }
+.chapter-item.done { color: var(--ok); }
+
+.vault-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+#vaultSlots { font-size: 18px; letter-spacing: 6px; color: var(--gold); font-weight: 900; }
+#vaultInput { padding: 9px; border-radius: 10px; border: 1px solid var(--line); background: #060b16; color: #fff; font-size: 18px; letter-spacing: 5px; text-align: center; }
+
+.stage { position: relative; height: 360px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #040711; margin-bottom: 14px; }
+#worldCanvas { width: 100%; height: 100%; display: block; }
+.cockpit { position: absolute; inset: 0; pointer-events: none; display: none; border: 10px solid #040a16b8; box-shadow: inset 0 0 80px #00f0ff33; }
+.cockpit.on { display: block; }
+.reticle { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; transform: translate(-50%, -50%); border: 1.5px solid var(--cyan); border-radius: 50%; }
+.telemetry { position: absolute; left: 12px; bottom: 10px; background: #050b18c9; border: 1px solid #00f0ff55; color: var(--cyan); padding: 5px 9px; border-radius: 8px; font-size: 11px; }
+.flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle, #ff2a8588, transparent 70%); transition: opacity .12s; }
+
+.kicker { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 1px; }
+h1 { margin: 4px 0 8px; font-size: 24px; }
+.story { color: #c7d7ef; line-height: 1.6; margin: 0 0 12px; }
+.lesson-box, .quiz-box { background: #101b33; border: 1px solid #263f6e; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.opt { text-align: left; padding: 9px 11px; border-radius: 10px; border: 1px solid #304d82; background: #0c162b; color: var(--text); cursor: pointer; }
+.opt.selected { border-color: var(--cyan); background: #153457; }
+
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn { border: 0; border-radius: 10px; padding: 10px 15px; font-weight: 800; cursor: pointer; background: linear-gradient(105deg, var(--cyan), var(--pink)); color: #050812; }
+.btn.secondary { background: #162442; color: var(--text); border: 1px solid #335087; }
+.msg { min-height: 20px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.msg.ok { color: var(--ok); }
+.msg.bad { color: var(--bad); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .options { grid-template-columns: 1fr; }
+}
